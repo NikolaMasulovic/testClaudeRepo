@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero pravci A, B, C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --bela:#FFFFFF; --svetloplava:#EEF5FC; --plava:#1F6FD1; --tekst:#0F2A44; --tekst2:#5B6B7C;
+  --plava-tamna:#185AAB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--tekst);background:#F4F6F9;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.img-fallback{background:linear-gradient(135deg,var(--svetloplava),#DCEAF8)}
+.dugme{display:inline-flex;align-items:center;gap:.6rem;background:var(--plava);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:1.05rem 1.6rem;font-size:1.02rem;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 10px 24px -10px rgba(31,111,209,.6)}
+.dugme:hover{background:var(--plava-tamna);transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(31,111,209,.7)}
+.dugme svg{width:18px;height:18px}
+.oznaka{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.85rem;color:var(--plava);background:var(--svetloplava);border-radius:999px;padding:.45rem .9rem}
+.oznaka::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--plava)}
+.sitno{font-size:.9rem;color:var(--tekst2);font-weight:500}
+
+.okvir{max-width:1280px;margin:0 auto;padding:56px 24px}
+.okvir-oznaka{display:flex;align-items:baseline;gap:16px;margin-bottom:18px}
+.okvir-oznaka b{font-size:2.4rem;font-weight:800;color:var(--plava);line-height:1}
+.okvir-oznaka span{font-weight:700;color:var(--tekst2);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.pravac{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,42,68,.35);background:#fff}
+.opis{margin-top:18px;font-size:1.05rem;color:var(--tekst);max-width:760px;line-height:1.55}
+.opis strong{color:var(--plava)}
+hr.razdelnik{border:0;border-top:1px solid #DDE5EE;max-width:1232px;margin:0 auto}
+
+/* ===== A: podeljen ekran, uokvirena slika ===== */
+.a{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:72px 64px;background:var(--bela)}
+.a h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.01em;margin:22px 0 20px}
+.a p.pod{font-size:1.1rem;line-height:1.65;color:var(--tekst2);max-width:520px;margin-bottom:30px}
+.a .sitno{margin-top:18px}
+.a .slika{position:relative}
+.a .slika img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.a .slika::before{content:"";position:absolute;inset:28px -20px -20px 28px;background:var(--svetloplava);border-radius:24px;z-index:-1}
+.a .slika{z-index:0}
+
+/* ===== B: slika preko celog ekrana, ogroman naslov ===== */
+.b{position:relative;min-height:680px;display:flex;align-items:flex-end;color:var(--tekst)}
+.b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 38%,rgba(255,255,255,.2) 68%,rgba(255,255,255,0) 100%)}
+.b .sadrzaj{position:relative;z-index:1;padding:72px 64px;max-width:820px}
+.b h1{font-weight:800;font-size:clamp(2.8rem,6.6vw,5.6rem);line-height:.98;letter-spacing:-.035em;margin:22px 0 22px}
+.b p.pod{font-size:1.12rem;line-height:1.6;color:var(--tekst2);max-width:500px;margin-bottom:30px}
+.b .red{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.b .oznaka{background:#fff;box-shadow:0 4px 14px rgba(15,42,68,.08)}
+
+/* ===== C: tipografski editorial, panorama ispod ===== */
+.c{background:var(--svetloplava);padding:72px 64px 0}
+.c .vrh{text-align:center;max-width:1000px;margin:0 auto}
+.c h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(2.6rem,7.4vw,6.4rem);line-height:1;letter-spacing:-.03em;margin:22px 0 24px}
+.c h1 em{font-style:italic;color:var(--plava)}
+.c p.pod{font-size:1.1rem;line-height:1.65;color:var(--tekst2);max-width:620px;margin:0 auto 30px}
+.c .sitno{margin-top:16px}
+.c .traka{position:relative;margin:56px -64px 0}
+.c .traka img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:center 35%}
+.c .pecat{position:absolute;left:64px;top:-46px;width:132px;height:132px;border-radius:50%;background:var(--plava);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.1;font-size:.82rem;box-shadow:0 18px 30px -12px rgba(31,111,209,.6)}
+.c .pecat strong{font-size:1.25rem;display:block;margin-bottom:2px}
+
+@media (max-width:860px){
+  .okvir{padding:40px 16px}
+  .a{grid-template-columns:1fr;padding:40px 22px;gap:40px}
+  .a .slika{order:-1;margin-right:20px}
+  .a .slika img{aspect-ratio:4/3}
+  .b{min-height:auto;flex-direction:column;align-items:stretch}
+  .b img{position:relative;height:auto;aspect-ratio:16/10}
+  .b::after{display:none}
+  .b .sadrzaj{padding:32px 22px 40px;margin-top:-60px;background:#fff;border-radius:22px 22px 0 0}
+  .c{padding:44px 22px 0}
+  .c .traka{margin:48px -22px 0}
+  .c .traka img{aspect-ratio:4/3}
+  .c .pecat{left:22px;width:104px;height:104px;font-size:.72rem;top:-40px}
+  .c .pecat strong{font-size:1rem}
+  .dugme{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ A ============ -->
+<section class="okvir">
+  <div class="okvir-oznaka"><b>A</b><span>Mirna klinika</span></div>
+  <div class="pravac">
+    <div class="a">
+      <div>
+        <span class="oznaka">Novi pacijenti: prvi pregled besplatan</span>
+        <h1>Zubar kod koga ćete rado ponovo doći</h1>
+        <p class="pod">Pregled bez bola i bez žurbe, na Vračaru. Zovete, dogovaramo termin, i za 30 minuta znate tačno šta vašim zubima treba i koliko to košta.</p>
+        <a class="dugme" href="tel:+381114042525"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Pozovi i zakaži besplatan pregled</a>
+        <p class="sitno">Radimo i subotom · Njegoševa 42</p>
+      </div>
+      <div class="slika">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1400&q=80" data-fallback="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1400&q=80" alt="Stomatološkinja razgovara sa nasmejanom pacijentkinjom u ordinaciji">
+      </div>
+    </div>
+  </div>
+  <p class="opis"><strong>A:</strong> Klasičan, smiren raspored u dve kolone: tekst levo na beloj podlozi, a slika desno, uokvirena kao fotografija sa svetloplavom senkom, pa ceo hero deluje uredno i poverljivo, kao dobra privatna klinika.</p>
+</section>
+
+<hr class="razdelnik">
+
+<!-- ============ B ============ -->
+<section class="okvir">
+  <div class="okvir-oznaka"><b>B</b><span>Ulazak u ordinaciju</span></div>
+  <div class="pravac">
+    <div class="b">
+      <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=2200&q=80" data-fallback="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=2200&q=80" alt="Stomatološkinja razgovara sa nasmejanom pacijentkinjom u ordinaciji">
+      <div class="sadrzaj">
+        <span class="oznaka">Novi pacijenti: prvi pregled besplatan</span>
+        <h1>Zubar kod koga ćete rado ponovo doći</h1>
+        <p class="pod">Pregled bez bola i bez žurbe, na Vračaru. Zovete, dogovaramo termin, i za 30 minuta znate tačno šta vašim zubima treba i koliko to košta.</p>
+        <div class="red">
+          <a class="dugme" href="tel:+381114042525"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Pozovi i zakaži besplatan pregled</a>
+          <span class="sitno">Radimo i subotom · Njegoševa 42</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="opis"><strong>B:</strong> Fotografija preko celog ekrana kao prozor u ordinaciju, sa velikim, zbijenim naslovom koji leži na belom prelivu, pa posetilac odmah „sedi u stolici“ i oseća toplinu razgovora pre nego što pročita ijednu reč.</p>
+</section>
+
+<hr class="razdelnik">
+
+<!-- ============ C ============ -->
+<section class="okvir">
+  <div class="okvir-oznaka"><b>C</b><span>Naslov kao obećanje</span></div>
+  <div class="pravac">
+    <div class="c">
+      <div class="vrh">
+        <span class="oznaka" style="background:#fff">Novi pacijenti: prvi pregled besplatan</span>
+        <h1>Zubar kod koga ćete <em>rado</em> ponovo doći</h1>
+        <p class="pod">Pregled bez bola i bez žurbe, na Vračaru. Zovete, dogovaramo termin, i za 30 minuta znate tačno šta vašim zubima treba i koliko to košta.</p>
+        <a class="dugme" href="tel:+381114042525"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Pozovi i zakaži besplatan pregled</a>
+        <p class="sitno">Radimo i subotom · Njegoševa 42</p>
+      </div>
+      <div class="traka">
+        <div class="pecat"><strong>Besplatan</strong>prvi<br>pregled</div>
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=2200&q=80" data-fallback="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=2200&q=80" alt="Stomatološkinja razgovara sa nasmejanom pacijentkinjom u ordinaciji">
+      </div>
+    </div>
+  </div>
+  <p class="opis"><strong>C:</strong> Uredničko rešenje u kom glavnu reč ima ogroman centrirani naslov sa serifnim slovima na svetloplavoj podlozi, a fotografija dolazi tek ispod kao široka panoramska traka sa okruglim pečatom ponude, pa prvi utisak nosi obećanje, a ne slika.</p>
+</section>
+
+<script>
+document.querySelectorAll('img[data-fallback]').forEach(function(img){
+  img.addEventListener('error',function onErr(){
+    if(img.dataset.fallback){var f=img.dataset.fallback;img.removeAttribute('data-fallback');img.src=f;}
+    else{img.classList.add('img-fallback');img.removeEventListener('error',onErr);}
+  });
+});
+</script>
+</body>
+</html>
